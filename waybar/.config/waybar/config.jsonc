@@ -1,0 +1,45 @@
+// ~/.config/waybar/config.jsonc — plain bar
+// Reload: pkill -SIGUSR2 waybar   |   Reference: man waybar
+{
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 12,
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": [],
+    "modules-right": ["pulseaudio", "network", "cpu", "memory", "tray", "clock"],
+
+    "sway/workspaces": {
+        "disable-scroll": true
+    },
+    "sway/mode": {
+        "format": "[{}]"
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "pulseaudio": {
+        "format": "vol {volume}%",
+        "format-muted": "vol muted",
+        "on-click": "pavucontrol"
+    },
+    "network": {
+        "format-wifi": "wifi {essid}",
+        "format-ethernet": "eth",
+        "format-disconnected": "offline",
+        "tooltip-format": "{ifname} {ipaddr}"
+    },
+    "cpu": {
+        "format": "cpu {usage}%",
+        "interval": 5
+    },
+    "memory": {
+        "format": "mem {percentage}%",
+        "interval": 5
+    },
+    "tray": {
+        "spacing": 8
+    }
+}

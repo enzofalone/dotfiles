@@ -1,0 +1,44 @@
+/* ~/.config/waybar/style.css — plain, no backgrounds */
+
+* {
+    font-family: monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* Bar itself: fully transparent */
+window#waybar {
+    background: transparent;
+    color: #cdd6f4;
+}
+
+/* No backgrounds or underlines on any module */
+#workspaces button,
+#mode, #clock, #pulseaudio, #network, #cpu, #memory, #tray {
+    background: transparent;
+    box-shadow: none;
+    padding: 0 4px;
+    color: #cdd6f4;
+}
+
+/* Workspaces: dim when inactive, bright when focused */
+#workspaces button {
+    color: #6c7086;
+}
+#workspaces button:hover {
+    background: transparent;
+    color: #cdd6f4;
+}
+#workspaces button.focused {
+    color: #ffffff;
+    font-weight: bold;
+}
+#workspaces button.urgent {
+    color: #f38ba8;
+}
+
+#clock {
+    padding-right: 8px;
+}

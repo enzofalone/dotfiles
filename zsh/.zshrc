@@ -119,3 +119,7 @@ source $HOME/.zshrc.local
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/falone/.local/bin:$PATH"
