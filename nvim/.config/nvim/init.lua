@@ -4,7 +4,7 @@ vim.o.relativenumber = true
 vim.o.swapfile = false
 vim.g.mapleader = " "
 vim.o.winborder = "none"
-vim.o.completeopt = 'menu,menuone,noselect,noinsert' -- Do not autocomplete on ^X^O
+vim.o.completeopt = 'menu,menuone,noselect,noinsert' -- do not autocomplete on ^X^O
 
 vim.o.expandtab = true -- Convert tabs to spaces
 vim.o.tabstop = 2      -- Number of spaces a tab visually represents
@@ -13,7 +13,7 @@ vim.o.softtabstop = 2  -- Spaces inserted when pressing Tab
 
 vim.o.paste = false
 vim.g.clipboard = "wl-copy"
-vim.o.clipboard = "unnamedplus"                      -- Use system clipboard
+vim.o.clipboard = "unnamedplus"                      -- use system clipboard
 
 vim.pack.add({
   { src = "https://github.com/vague2k/vague.nvim" },
@@ -28,13 +28,13 @@ require "mini.pick".setup()
 require "oil".setup()
 require "gitsigns".setup()
 
--- Keymaps
+-- keymaps
 vim.keymap.set('n', '<leader>o', ':update<CR> :source<CR>')
 vim.keymap.set('n', '<leader>w', ':write<CR>')
 vim.keymap.set('n', '<leader>q', ':quit<CR>')
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'clear search highlight' })
 
--- Keymaps, LSP
+-- keymaps, LSP
 vim.keymap.set('n', 'gf', vim.lsp.buf.format, { desc = "LSP format document" })
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = "LSP definition" })
 vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, { desc = "LSP declaration" })
@@ -49,6 +49,7 @@ vim.keymap.set('n', 'gh', function()
   end
 end, { desc = 'Show diagnostic or hover docs' })
 
+-- keymaps, goto diagnostic
 vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end,
   { desc = "Go to prev diagnostic" })
 vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end,
